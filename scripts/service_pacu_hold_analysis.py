@@ -115,13 +115,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze PACU hold impact by service.")
     parser.add_argument(
         "--input",
-        default="outputs/periop_cleaned.csv",
+        default="data/processed/periop_cleaned.csv",
         help="Input CSV (cleaned preferred).",
     )
     parser.add_argument(
-        "--outdir",
-        default="outputs",
-        help="Output directory for CSV + figures.",
+        "--fig_outdir",
+        default="outputs/figures",
+        help="Output directory for figures.",
+    )
+    parser.add_argument(
+        "--table_outdir",
+        default="outputs/tables",
+        help="Output directory for CSV tables.",
     )
     parser.add_argument(
         "--top_n",
@@ -138,8 +143,10 @@ def main() -> None:
     args = parser.parse_args()
 
     in_path = Path(args.input).expanduser().resolve()
-    outdir = Path(args.outdir).expanduser().resolve()
-    outdir.mkdir(parents=True, exist_ok=True)
+    fig_outdir = Path(args.fig_outdir).expanduser().resolve()
+    fig_outdir.mkdir(parents=True, exist_ok=True)
+    table_outdir = Path(args.table_outdir).expanduser().resolve()
+    table_outdir.mkdir(parents=True, exist_ok=True)
 
     df = pd.read_csv(in_path)
 
@@ -205,7 +212,7 @@ def main() -> None:
     # Rank metrics to answer "most often"
     summary = summary.sort_values(["hold_rate", "hold_cases"], ascending=False)
 
-    out_csv = outdir / "service_pacu_hold_summary.csv"
+    out_csv = table_outdir / "service_pacu_hold_summary.csv"
     summary.to_csv(out_csv, index=False)
 
     # --- Why: categorize delay reasons among HOLD cases by service ---
@@ -239,7 +246,7 @@ def main() -> None:
     for i, row in enumerate(top_plot.iloc[::-1].itertuples(index=False)):
         ax.text(row.hold_rate + 0.002, i, f"n={int(row.hold_cases)}", va="center", fontsize=9)
     fig.tight_layout()
-    fig.savefig(outdir / "service_pacu_hold_top_services.png", dpi=200)
+    fig.savefig(fig_outdir / "service_pacu_hold_top_services.png", dpi=200)
     plt.close(fig)
 
     # 2) Reason category mix (stacked bars) for the same top services
@@ -275,13 +282,13 @@ def main() -> None:
         ax.grid(True, axis="y", alpha=0.3)
         plt.xticks(rotation=30, ha="right")
         fig.tight_layout()
-        fig.savefig(outdir / "service_pacu_hold_reason_categories.png", dpi=200)
+        fig.savefig(fig_outdir / "service_pacu_hold_reason_categories.png", dpi=200)
         plt.close(fig)
 
     print(f"Wrote summary table: {out_csv}")
-    print(f"Wrote plot: {outdir / 'service_pacu_hold_top_services.png'}")
+    print(f"Wrote plot: {fig_outdir / 'service_pacu_hold_top_services.png'}")
     if not cat.empty:
-        print(f"Wrote plot: {outdir / 'service_pacu_hold_reason_categories.png'}")
+        print(f"Wrote plot: {fig_outdir / 'service_pacu_hold_reason_categories.png'}")
     else:
         print("No Delay Reason tokens available among hold cases for plotting categories.")
 

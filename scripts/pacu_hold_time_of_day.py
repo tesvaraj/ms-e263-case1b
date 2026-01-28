@@ -38,12 +38,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Plot PACU hold frequency by time-of-day.")
     parser.add_argument(
         "--input",
-        default="outputs/periop_cleaned.csv",
+        default="data/processed/periop_cleaned.csv",
         help="Input CSV (cleaned preferred).",
     )
     parser.add_argument(
         "--outdir",
-        default="outputs",
+        default="outputs/figures",
         help="Output directory for figure.",
     )
     args = parser.parse_args()

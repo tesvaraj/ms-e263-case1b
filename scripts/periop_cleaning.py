@@ -325,21 +325,28 @@ def main() -> None:
         help="Path to input CSV.",
     )
     parser.add_argument(
-        "--outdir",
-        default="outputs",
-        help="Output directory for cleaned CSV and quality report.",
+        "--clean_outdir",
+        default="data/processed",
+        help="Output directory for cleaned CSV.",
+    )
+    parser.add_argument(
+        "--quality_outdir",
+        default="outputs/tables",
+        help="Output directory for data quality summary CSV.",
     )
     args = parser.parse_args()
 
     in_path = Path(args.input).expanduser().resolve()
-    outdir = Path(args.outdir).expanduser().resolve()
-    outdir.mkdir(parents=True, exist_ok=True)
+    clean_outdir = Path(args.clean_outdir).expanduser().resolve()
+    clean_outdir.mkdir(parents=True, exist_ok=True)
+    quality_outdir = Path(args.quality_outdir).expanduser().resolve()
+    quality_outdir.mkdir(parents=True, exist_ok=True)
 
     df_raw = pd.read_csv(in_path)
     df_clean, quality = clean_periop_dataframe(df_raw)
 
-    cleaned_path = outdir / "periop_cleaned.csv"
-    quality_path = outdir / "periop_data_quality_summary.csv"
+    cleaned_path = clean_outdir / "periop_cleaned.csv"
+    quality_path = quality_outdir / "periop_data_quality_summary.csv"
 
     df_clean.to_csv(cleaned_path, index=False)
     quality.to_csv(quality_path, index=False)

@@ -38,8 +38,8 @@ def _hour(s: pd.Series) -> pd.Series:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Plot PACU hold time-of-day by operation type (group).")
-    parser.add_argument("--input", default="outputs/periop_cleaned.csv", help="Input CSV (cleaned preferred).")
-    parser.add_argument("--outdir", default="outputs", help="Output directory for figures.")
+    parser.add_argument("--input", default="data/processed/periop_cleaned.csv", help="Input CSV (cleaned preferred).")
+    parser.add_argument("--outdir", default="outputs/figures", help="Output directory for figures.")
     parser.add_argument(
         "--group_col",
         default="Service",

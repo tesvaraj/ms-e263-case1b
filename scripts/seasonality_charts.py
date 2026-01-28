@@ -277,12 +277,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Create seasonality charts for periop volume and PACU census.")
     parser.add_argument(
         "--input",
-        default="outputs/periop_cleaned.csv",
+        default="data/processed/periop_cleaned.csv",
         help="Input CSV (cleaned preferred).",
     )
     parser.add_argument(
         "--outdir",
-        default="outputs",
+        default="outputs/figures",
         help="Directory to write figures.",
     )
     parser.add_argument(
