@@ -1,0 +1,18 @@
+metric,type,n_total,n_nonnull,pct_nonnull,min,max,notes,n_nonnull_raw,n_nonnull_clean,pct_nonnull_clean,neg_raw,above_max_raw,p50_clean,p95_clean,p99_clean,max_clean,flag_counts,holds_started,hold_off_missing_raw_among_holds,hold_off_imputed_to_pacu_in,hold_off_capped_to_pacu_in,hold_off_invalid_before_start
+Surgery Date,timestamp,28576,28576.0,1.0,2070-05-04 00:00:00,2072-12-31 00:00:00,,,,,,,,,,,,,,,,
+Pat In Room,timestamp,28576,23077.0,0.8075657894736842,2070-05-04 08:41:00,2072-12-31 12:16:00,,,,,,,,,,,,,,,,
+Pat Out Of Room,timestamp,28576,23077.0,0.8075657894736842,2070-05-04 09:47:00,2072-12-31 13:34:00,,,,,,,,,,,,,,,,
+Pacu Bay Assign,timestamp,28576,22347.0,0.7820198768197089,2070-05-04 09:35:00,2072-12-31 13:21:00,,,,,,,,,,,,,,,,
+Pacu On Hold Staff,timestamp,28576,1784.0,0.062430011198208284,2070-05-05 16:19:00,2072-12-19 17:05:00,,,,,,,,,,,,,,,,
+Pacu On Hold Bed,timestamp,28576,944.0,0.03303471444568869,2070-05-06 08:25:00,2072-12-19 16:35:00,,,,,,,,,,,,,,,,
+Pacu On Hold Off,timestamp,28576,2331.0,0.08157194848824188,2070-06-06 10:17:00,2072-12-19 16:35:00,,,,,,,,,,,,,,,,
+Preop On Hold,timestamp,28576,543.0,0.019001959686450166,2070-10-21 08:14:00,2072-12-19 12:50:00,,,,,,,,,,,,,,,,
+Preop On Hold Off,timestamp,28576,400.0,0.013997760358342666,2070-10-21 08:25:00,2072-11-29 08:30:00,,,,,,,,,,,,,,,,
+Pacu Time In,timestamp,28576,28572.0,0.9998600223964166,2070-05-04 09:48:00,2072-12-31 13:35:00,,,,,,,,,,,,,,,,
+Anes Finish Time,timestamp,28576,25398.0,0.8887877939529675,2070-05-04 09:53:00,2072-12-31 13:50:00,,,,,,,,,,,,,,,,
+Pacu Time Out,timestamp,28576,28571.0,0.9998250279955208,2070-05-04 11:05:00,2072-12-31 14:25:00,,,,,,,,,,,,,,,,
+or_duration_min_clean,duration_min,28576,,,,,,23071.0,23057.0,0.8068659014557671,0.0,14.0,71.0,222.0,367.0,1020.0,"{'ok': 23057, 'missing': 5505, 'above_max': 14}",,,,,
+pacu_los_min_clean,duration_min,28576,,,,,,28567.0,28560.0,0.9994400895856663,2.0,5.0,87.0,220.0,367.0,1438.0,"{'ok': 28560, 'missing': 9, 'above_max': 5, 'negative': 2}",,,,,
+transfer_or_to_pacu_min_clean,duration_min,28576,,,,,,23074.0,21860.0,0.7649776035834267,1210.0,4.0,2.0,9.0,44.409999999999854,332.0,"{'ok': 21860, 'missing': 5502, 'negative': 1210, 'above_max': 4}",,,,,
+anes_handoff_min_clean,duration_min,28576,,,,,,22873.0,21743.0,0.7608832586786114,811.0,319.0,8.0,19.0,33.0,60.0,"{'ok': 21743, 'missing': 5703, 'negative': 811, 'above_max': 319}",,,,,
+pacu_hold_end_time_clean,cleaning_event,28576,,,,,,,,,,,,,,,,2688.0,398.0,395.0,74.0,5.0
